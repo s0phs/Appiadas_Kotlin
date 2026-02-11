@@ -28,6 +28,7 @@ import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontStyle
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -52,10 +53,12 @@ class MainActivity : ComponentActivity() { //":" significa extends ou implements
 fun AppiadasScreen(modifier: Modifier = Modifier) {
 
     //valores imutáveis
-    val jokes = listOf("Piada 1", "Piada 2", "Piada 3")
+    val jokes = listOf("Por que o computador foi ao médico?\nPorque estava com vírus.",
+                        "O que o zero disse para o oito?\nBelo cinto.",
+                        "O que o nadador faz para bater o recorde?\nNada.")
 
     //valores mutáveis
-    var jokerSelected by remember { mutableStateOf("Aqui será exibida a piada") }
+    var jokerSelected by remember { mutableStateOf("Qual é o rei dos queijos?\nÉ o reiqueijão.") }
     //var jokerSelected = "Aqui será exibida a piada"
 
     fun tellJoker() {
@@ -85,7 +88,8 @@ fun AppiadasScreen(modifier: Modifier = Modifier) {
                 fontSize = 24.sp, //só text usa .sp
                 fontStyle = FontStyle.Italic,
                 fontWeight = FontWeight.Bold,
-                color = Color(0xFFFFA726)
+                color = Color(0xFFFFA726),
+                textAlign = TextAlign.Center
             )
 
             //espaçamento entre o texto e o botão
